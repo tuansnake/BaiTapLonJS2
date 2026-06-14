@@ -1,0 +1,472 @@
+/* =========================== GLOBAL TỐI ƯU =========================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(26, 26, 26);
+    padding: 0;
+    margin: 0;
+    /* FIX: padding-top khớp với chiều cao navbar 1 hàng (desktop) */
+    padding-top: 80px;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* =========================== SLIDE =========================== */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide {
+    width: 100%;
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0));
+    color: #fff;
+    z-index: 3;
+}
+
+.slide-content .category {
+    background-color: #ff4500;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.slide-content h2 {
+    font-size: clamp(18px, 3.5vw, 28px);
+    margin: 10px 0;
+}
+
+.slide-content p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.slide-content .btn-read-more {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #00bcd4;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Nút điều hướng slide */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 4;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+.nav-btn:hover { background: rgba(0,0,0,0.8); }
+.nav-btn.prev { left: 10px; }
+.nav-btn.next { right: 10px; }
+
+.dots-container {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 4;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.dot.active { background: white; }
+
+/* =========================== CÁC TIÊU ĐỀ DÙNG CHUNG =========================== */
+.cata, .cata_2, .cata_3, .intro_cata {
+    font-size: clamp(20px, 3.5vw, 32px);
+    font-weight: bold;
+    /* BẮT BUỘC ĐỔI THÀNH DÒNG NÀY ĐỂ HẾT LỖI DẤU */
+    font-family: 'Montserrat', sans-serif !important; 
+    display: block;
+    text-align: left;
+    color: white;
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.cata a, .cata_2 a, .cata_3 a, .intro_cata a {
+    /* ÉP MÀU TRẮNG ĐỂ KHÔNG BỊ BIẾN THÀNH LINK MÀU XANH */
+    color: white !important; 
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+.title, .title_2, .title_3, .title_side, .intro_title {
+    display: block;
+    color: white;
+    /* ĐỒNG BỘ LUÔN FONT BÀI VIẾT ĐỂ GIAO DIỆN MƯỢT MÀ NHẤT */
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700;
+}
+
+.title a, .title_2 a, .title_3 a, .title_side a, .intro_title a {
+    color: white;
+    text-decoration: none;
+    background-image: linear-gradient(#2139b3, #2139b3);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 4px;
+    transition: background-size 0.3s;
+}
+
+.title a:hover, .title_2 a:hover, .title_3 a:hover, .title_side a:hover, .intro_title a:hover {
+    background-size: 100% 4px;
+}
+
+/* =========================== THIẾT LẬP KHUNG WRAPPER CHUNG =========================== */
+.game_wrapper, .game_wrapper_2, .game_wrapper_3, .game_wrapper_intro {
+    width: 100%;
+    padding: 40px 0;
+    box-sizing: border-box;
+}
+
+.game_wrapper     { background-color: rgb(26, 26, 26); }
+.game_wrapper_2   { background-color: rgb(26, 26, 26); }
+.game_wrapper_3   { background-color: rgb(6, 6, 6); }
+.game_wrapper_intro { background-color: rgb(6, 6, 6); }
+
+/* Nội dung tối đa 1200px, luôn căn giữa */
+.game_list, .game_list_2, .layout_3, .intro_layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box; /* FIX: tránh tràn khi có padding */
+}
+
+/* =========================== BODY 3 ẢNH =========================== */
+.game_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 30px;
+}
+
+.thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.title { font-size: clamp(16px, 2vw, 22px); margin: 12px 0; }
+
+/* =========================== BODY 4 ẢNH =========================== */
+.game_list_2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 25px;
+}
+
+.thumb_2 img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.title_2 { font-size: clamp(14px, 1.8vw, 20px); margin: 12px 0; }
+
+/* =========================== BODY CHIA 2 PHẦN (TIN TỨC) =========================== */
+.layout_3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 40px;
+}
+
+.news_left {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 20px;
+}
+
+.thumb_3 img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.title_3 { font-size: clamp(13px, 1.6vw, 18px); margin: 10px 0; line-height: 1.4; }
+
+.news_right {
+    display: flex;
+    flex-direction: column;
+}
+
+.post_item_side {
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+.post_item_side:first-child { padding-top: 0; }
+.post_item_side:last-child { border-bottom: none; }
+.title_side { font-size: clamp(13px, 1.4vw, 16px); line-height: 1.5; }
+
+/* =========================== GIỚI THIỆU =========================== */
+.intro_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 40px;
+}
+
+.intro_thumb_wrapper {
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.intro_img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.feature_img_ratio {
+    width: 100%;
+    aspect-ratio: 4/5;
+    height: auto;
+}
+
+.intro_badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    z-index: 2;
+}
+.intro_badge.purple { background-color: #a662eb; box-shadow: 0 0 10px #a662eb; }
+
+.intro_sub_list {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.intro_sub_card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #222;
+}
+.intro_sub_card:last-child { border-bottom: none; padding-bottom: 0; }
+
+.sub_img_ratio {
+    width: 160px;
+    flex-shrink: 0;
+    aspect-ratio: 16/9;
+}
+
+.intro_title.large { font-size: clamp(18px, 2.2vw, 24px); margin-top: 15px; }
+.intro_title.small { font-size: clamp(14px, 1.6vw, 18px); margin: 0; }
+
+/* Hiệu ứng Hover Ảnh */
+.thumb img:hover, .thumb_2 img:hover, .thumb_3 img:hover, .intro_img:hover {
+    opacity: 0.7;
+}
+
+/* ========================================================
+   RESPONSIVE: TABLET (992px trở xuống)
+   — Navbar chuyển sang 2 hàng → body cần padding-top lớn hơn
+   ======================================================== */
+@media (max-width: 992px) {
+    /* FIX QUAN TRỌNG: Đồng bộ với navbar 2 hàng
+       Hàng 1 (logo+auth): ~80px | Hàng 2 (nav_links): ~38px | Tổng: ~118px → dùng 125px */
+    body {
+        padding-top: 125px;
+    }
+
+    /* Layout tin tức và giới thiệu chuyển về 1 cột */
+    .layout_3, .intro_grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Ảnh feature chuyển sang dạng ngang khi 1 cột */
+    .feature_img_ratio {
+        aspect-ratio: 16/9;
+    }
+
+    .game_wrapper, .game_wrapper_2, .game_wrapper_3, .game_wrapper_intro {
+        padding: 30px 0;
+    }
+
+    .sub_img_ratio {
+        width: 140px;
+    }
+}
+
+/* ========================================================
+   RESPONSIVE: ĐIỆN THOẠI (768px trở xuống)
+   ======================================================== */
+@media (max-width: 768px) {
+    /* FIX: navbar vẫn 2 hàng nhưng font nhỏ hơn → chiều cao ~110px → dùng 115px */
+    body {
+        padding-top: 115px;
+    }
+
+    /* Slider thu nhỏ */
+    .slider-container {
+        width: 92%;
+        height: 220px;
+        border-radius: 8px;
+        margin: 15px auto;
+    }
+
+    .slide-content {
+        padding: 12px 15px;
+    }
+
+    .slide-content h2 {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .slide-content p {
+        display: none;
+    }
+
+    .slide-content .btn-read-more {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .nav-btn {
+        padding: 7px 12px;
+        font-size: 16px;
+    }
+
+    /* Thu nhỏ khoảng cách padding section */
+    .game_wrapper, .game_wrapper_2, .game_wrapper_3, .game_wrapper_intro {
+        padding: 20px 0;
+    }
+
+    .game_list, .game_list_2, .layout_3, .intro_layout {
+        padding: 0 15px;
+    }
+
+    /* Đảm bảo bài viết nhỏ nằm ngang */
+    .intro_sub_card {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .sub_img_ratio {
+        width: 110px;
+    }
+
+    .intro_title.small { font-size: 14px; }
+    .intro_title.large { font-size: 18px; }
+}
+
+/* ========================================================
+   RESPONSIVE: ĐIỆN THOẠI RẤT NHỎ (480px trở xuống)
+   ======================================================== */
+@media (max-width: 480px) {
+    /* Navbar vẫn 2 hàng nhưng font nhỏ hơn → ~105px → dùng 110px */
+    body {
+        padding-top: 110px;
+    }
+
+    .slider-container {
+        width: 95%;
+        height: 190px;
+    }
+
+    .slide-content h2 {
+        font-size: 13px;
+    }
+
+    /* Section padding hẹp hơn */
+    .game_list, .game_list_2, .layout_3, .intro_layout {
+        padding: 0 12px;
+        gap: 15px;
+    }
+
+    .game_list   { gap: 20px; }
+    .game_list_2 { gap: 15px; }
+
+    /* Bài viết phụ: ảnh nhỏ hơn */
+    .sub_img_ratio {
+        width: 90px;
+    }
+
+    .intro_sub_card {
+        gap: 10px;
+    }
+
+    /* Ẩn phần mô tả phụ bên phải tin tức khi quá hẹp — giữ news_left hiển thị đẹp */
+    .post_item_side {
+        padding: 10px 0;
+    }
+}

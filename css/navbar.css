@@ -1,0 +1,342 @@
+/* =========================== NAVIGATION BAR =========================== */
+.navbar {
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 40px;
+    margin: 0;
+    background-color: rgb(13, 13, 13);
+    min-height: 80px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-sizing: border-box !important;
+}
+
+.logo {
+    align-items: center;
+    display: flex;
+    font-weight: bold;
+    font-size: 30px;
+    font-family: 'Montserrat', sans-serif;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.nav_links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+}
+
+.nav_links li {
+    margin-left: 0;
+}
+
+.nav_links a {
+    text-decoration: none;
+    color: white;
+    font-family: 'Montserrat', sans-serif !important;
+    white-space: nowrap;
+}
+
+.p {
+    color: red;
+}
+
+.nav_links a:hover {
+    color: rgba(245, 245, 245, 0.825);
+}
+
+/* =========================== AUTHENTICATION & SIDEBAR =========================== */
+.auth-container {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* FIX: không để auth bị nén */
+}
+
+.btn-login {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.btn-login:hover {
+    background-color: rgb(200, 0, 0);
+    transform: scale(1.05);
+}
+
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-profile .avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid red;
+    object-fit: cover;
+    display: block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: rgb(13, 13, 13);
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 150px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1010;
+}
+
+.dropdown-menu.show {
+    display: flex !important;
+}
+
+.dropdown-menu a {
+    color: white;
+    padding: 12px 15px;
+    text-decoration: none;
+    font-size: 14px;
+    font-family: sans-serif;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #222;
+    color: red;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100vh;
+    background-color: rgb(18, 18, 18);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 30px;
+    box-sizing: border-box;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.login-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    color: red;
+    font-size: 22px;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-close:hover {
+    color: white;
+}
+
+.sidebar-form .form-group {
+    margin-bottom: 20px;
+}
+
+.sidebar-form label {
+    display: block;
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.sidebar-form input[type="text"],
+.sidebar-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #262626;
+    border: 1px solid #404040;
+    border-radius: 6px;
+    color: white;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.sidebar-form input:focus {
+    border-color: red;
+    outline: none;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 30px;
+    color: #aaa;
+}
+
+.form-options a {
+    color: red;
+    text-decoration: none;
+}
+
+.btn-submit-login {
+    width: 100%;
+    padding: 14px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit-login:hover {
+    background-color: rgb(200, 0, 0);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1999;
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ========================================================
+   RESPONSIVE: TABLET (993px trở xuống)
+   — Navbar chuyển thành 2 hàng:
+     Hàng 1: Logo bên trái + Auth bên phải
+     Hàng 2: Nav links căn giữa
+   ======================================================== */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 10px 20px !important;
+        /* Không set justify-content để auto margin của auth hoạt động đúng */
+        justify-content: flex-start;
+    }
+
+    .logo {
+        /* Logo bám trái, không margin-right: auto để còn chỗ cho auth */
+        margin-right: 0;
+        flex: 1; /* Chiếm phần còn lại, đẩy auth sang phải */
+    }
+
+    .auth-container {
+        /* margin-left: auto đã có từ desktop, tiếp tục đẩy sang phải */
+        margin-left: auto;
+    }
+
+    .nav_links {
+        width: 100%;         /* Ép xuống hàng 2 */
+        justify-content: center;
+        order: 3;
+        margin-top: 8px;
+        padding-bottom: 4px; /* Thêm padding dưới cho hàng 2 */
+        gap: 15px;
+        font-size: 16px;
+    }
+}
+
+/* ========================================================
+   RESPONSIVE: ĐIỆN THOẠI (768px trở xuống)
+   ======================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 8px 15px !important;
+    }
+
+    .logo {
+        font-size: 22px !important;
+    }
+
+    .nav_links {
+        font-size: 13px !important;
+        gap: 10px !important;
+    }
+
+    .btn-login {
+        padding: 7px 14px !important;
+        font-size: 13px !important;
+    }
+
+    /* Sidebar đăng nhập full màn hình trên điện thoại */
+    .login-sidebar {
+        width: 100% !important;
+        right: -100%;
+    }
+}
+
+/* ========================================================
+   RESPONSIVE: ĐIỆN THOẠI RẤT NHỎ (480px trở xuống)
+   ======================================================== */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 20px !important;
+    }
+
+    .nav_links {
+        font-size: 12px !important;
+        gap: 8px !important;
+    }
+
+    .btn-login {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
+}

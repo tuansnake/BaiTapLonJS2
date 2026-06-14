@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Quản Trị - PTIT GAME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <span class="red">PTIT</span><span>ADMIN</span>
+            </div>
+            <ul class="sidebar-tabs">
+                <li class="tab-item active" data-section="slides"><i class="fa-solid fa-images"></i> Slide Đầu Trang</li>
+                <li class="tab-item" data-section="reviews"><i class="fa-solid fa-gamepad"></i> Đánh Giá Game</li>
+                <li class="tab-item" data-section="news"><i class="fa-solid fa-newspaper"></i> Tin Tức</li>
+                <li class="tab-item" data-section="events"><i class="fa-solid fa-calendar-days"></i> Sự Kiện</li>
+                <li class="tab-item" data-section="gear"><i class="fa-solid fa-headset"></i> Gaming Gear</li>
+                <li class="tab-item" data-section="ads"><i class="fa-solid fa-rectangle-ad"></i> Quảng Cáo</li>
+                <li class="tab-item" data-section="intro"><i class="fa-solid fa-circle-info"></i> Mục Giới Thiệu</li>
+            </ul>
+            <a href="trangchu.html" class="btn-back-home"><i class="fa-solid fa-arrow-left-long"></i> Quay lại trang chủ</a>
+        </aside>
+
+        <main class="admin-main">
+            <header class="main-header">
+                <h2 id="sectionTitle">Quản Lý Slide Đầu Trang</h2>
+                <div class="admin-info">Xin chào, <strong style="color: red;">Admin</strong></div>
+            </header>
+
+            <div class="content-body">
+                <div class="crud-form-box">
+                    <h3 id="formActionTitle">Thêm Nội Dung Mới</h3>
+                    <form id="adminCrudForm">
+                        <input type="hidden" id="itemId">
+                        <div class="form-grid">
+                            <div class="input-group" id="groupCategory">
+                                <label>Danh mục / Phân loại</label>
+                                <input type="text" id="itemCategory" placeholder="Ví dụ: RPG / Phiêu Lưu">
+                            </div>
+                            <div class="input-group">
+                                <label>Tiêu đề nội dung</label>
+                                <input type="text" id="itemTitle" required placeholder="Nhập tên bài viết / tiêu đề">
+                            </div>
+                            <div class="input-group" id="groupDesc">
+                                <label>Mô tả ngắn ngắn</label>
+                                <input type="text" id="itemDesc" placeholder="Nhập đoạn mô tả ngắn gọn...">
+                            </div>
+                            <div class="input-group">
+                                <label>Đường dẫn Hình ảnh (URL)</label>
+                                <input type="text" id="itemImg" placeholder="https://example.com/image.jpg">
+                            </div>
+                            <div class="input-group" id="groupType" class="hidden">
+                                <label>Vị trí hiển thị (Dành cho Tin tức/Giới thiệu)</label>
+                                <select id="itemType">
+                                    <option value="left">Cột Trái (Tin có ảnh)</option>
+                                    <option value="right">Cột Phải (Tin chữ bên lề)</option>
+                                    <option value="featured">Tiêu điểm lớn (Giới thiệu)</option>
+                                    <option value="sub">Hàng nhỏ phụ (Giới thiệu)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" id="btnSubmitForm" class="btn-save">Lưu dữ liệu</button>
+                            <button type="button" id="btnResetForm" class="btn-cancel">Hủy bỏ</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-table-box">
+                    <h3>Danh Sách Hiện Có</h3>
+                    <div class="table-scroll">
+                        <table class="admin-table">
+                            <thead>
+                                <tr id="tableHeaders">
+                                    </tr>
+                            </thead>
+                            <tbody id="tableDataBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
